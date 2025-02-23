@@ -61,7 +61,8 @@ Audio/video processing
 ## Meson
 * `meson setup build`
 * `meson compile -C build`
-* `meson install --no-rebuild` 
+* `meson install --no-rebuild`
+* `sudo ldconfig`
 
 ## CMake (will be deprecated)
 * `./configure`
