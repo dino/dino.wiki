@@ -61,6 +61,7 @@ Audio/video processing
 ## Meson
 * `meson setup build`
 * `meson compile -C build`
+* `cd build/`
 * `meson install --no-rebuild`
 * `sudo ldconfig`
 
