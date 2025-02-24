@@ -64,7 +64,7 @@ Audio/video processing
 * `sudo meson install -C build --no-rebuild`
 * `sudo ldconfig`
 
-If you want to enable a certain you can use `-Dpluginname=enabled` in the setup command:
+If you want to enable a certain plugin you can use `-Dpluginname=enabled` in the setup command:
 * `-Dplugin-notification-sound=enabled`
 * `-Dplugin-rtp-h264=enabled`
 * `-Dplugin-rtp-vaapi=enabled`
