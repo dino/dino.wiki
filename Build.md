@@ -61,8 +61,15 @@ Audio/video processing
 ## Meson
 * `meson setup build`
 * `meson compile -C build`
-* `meson install -C build --no-rebuild`
+* `sudo meson install -C build --no-rebuild`
 * `sudo ldconfig`
+
+If you want to enable a certain you can use `-Dpluginname=enabled` in the setup command:
+* `-Dplugin-notification-sound=enabled`
+* `-Dplugin-rtp-h264=enabled`
+* `-Dplugin-rtp-vaapi=enabled`
+* `-Dplugin-rtp-vp9=enabled`
+* `-Dplugin-rtp-msdk=enabled`
 
 ## CMake (will be deprecated)
 * `./configure`
