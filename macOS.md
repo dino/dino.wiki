@@ -1,47 +1,69 @@
-**macOS is currently not officially supported**. This should change in the future. Until then, this page provides the information you need to get Dino running. Problems are to be expected.
+> [!WARNING]
+> **Dino on macOS is not officially supported yet** and
+> building and installing it is not streamlined. This
+> should change in the future. Dino *should* work and
+> build fine for the most part but you may encounter issues.
 
-## Compiling with Homebrew
-The following instructions expect you to use a Terminal emulator, for example the Terminal.app included with macOS. Open it and type in the commands as described.
+# Building
+The following instructions assume you are familiar with running commands in the terminal. If you aren't, it can be opened by searching “Terminal” in the Launchpad (F4) or Spotlight Search (⌘ + Space) on your Mac.
 
-1. If you don't have XCode tools installed, install them using
-   ```sh
-   $ xcode-select --install
-   ```
-2. If you don't already have homebrew installed, install it using
-   ```sh
-   $ /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
-   ```
-   See https://brew.sh for updated installation instructions of homebrew.
-3. Make sure all the required dependencies are installed by running
-   ```sh
-   $ brew install adwaita-icon-theme glib glib-networking gpgme icu4c libgpg-error libgcrypt gtk+3 gtk4 libsignal-protocol-c libgee libsoup libsoup@2 sqlite cmake gettext ninja vala qrencode libxml2 gspell gst-plugins-base srtp libnice
-   ```
-4. Download the source code from the git in a directory of your choice (use `cd` to change the current working directory)
-   ```sh
-   $ git clone https://github.com/dino/dino.git
-   $ cd dino
-   ```
-5. Configure and compile the dino in a brew shell
-   ```sh
-   $ brew sh
-   $ ./configure
-   $ make
-   $ exit
-   ```
-6. Fix the filename of plugins
-   ```sh
-   $ zsh -e -x -c 'for plugin in build/plugins/*.dylib;
-         do mv ${plugin} ${plugin%.dylib}.so;
-       done'
-   ```
+## Grabbing dependencies
+You will need Xcode's command line tools and Homebrew, and some Homebrew formulae:
+```sh
+xcode-select --install
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
+brew install adwaita-icon-theme gpgme icu4c libgpg-error libgee libsoup@2 cmake vala qrencode libxml2 gspell gst-plugins-base libomemo-c libcanberra gstreamer libadwaita
+brew link icu4c --force # Needed for dino to find icu4c properly
+```
+Ensure you have ample storage space as these dependencies are fairly large. You can omit the first two commands if you have already installed Xcode's command line tools and Homebrew.
 
-You are done. Start dino by typing `./build/dino`. If you want to update to the latest version, run `git pull` and redo steps 5 and 6.
+## Getting dino
+You will need to clone the dino repository using `git clone` and then change your working directory to it:
+```sh
+git clone https://github.com/dino/dino.git
+cd dino
+```
 
-TODO: Package dino in a bundle for nice installation.
+## Installing dino
+Configure dino's build process with `meson`:
+```sh
+# Needed for dino to find libomemo properly
+export LDFLAGS="-L/opt/homebrew/lib $LDFLAGS"
+export CFLAGS="-I/opt/homebrew/opt/libomemo-c/include $CFLAGS"
+meson setup build              \
+    -Dplugin-rtp-h264=enabled  \
+    -Dplugin-rtp-vaapi=enabled \
+    -Dplugin-rtp-vp9=enabled   \
+    -Dplugin-rtp-msdk=enabled  \
+    -Dplugin-omemo=enabled
+```
+Then, build and install dino with `meson`:
+```sh
+sudo meson install -C build
+```
 
-### Homebrew `.rb` file (Apr 2025)
+## Usage and updates
+**You can now run dino by simply typing and running `dino` in a terminal.** At this time, there is no .app bundle for dino and you will have to run it through the terminal.
 
-You can also install dino through brew via `brew install ./dino.rb` with the following `dino.rb`, note that it will not update:
+As for updating dino, you can `cd` into wherever you have cloned dino into. For example, if you ran `git clone` without changing the working directory, it will *most likely* be in your home directory:
+```sh
+cd ~/dino
+git pull
+sudo meson install -C build
+```
+
+## Known issues
+If you have any issues with dino, you should [make an issue](https://github.com/dino/dino/issues).
+* Encryption is not functional ([#1782](https://github.com/dino/dino/issues/1782))
+
+<br>
+
+## Installing with homebrew (Advanced)
+
+You can also install dino through brew via `brew install ./dino.rb` with the following `dino.rb`:
+
+<details>
+<summary>dino.rb</summary>
 
 ```rb
 class Dino < Formula
@@ -62,7 +84,6 @@ class Dino < Formula
   depends_on "libgcrypt"
   depends_on "gtk+3"
   depends_on "gtk4"
-  depends_on "libsignal-protocol-c"
   depends_on "libgee"
   depends_on "libsoup"
   depends_on "libsoup@2"
@@ -107,9 +128,9 @@ class Dino < Formula
 end
 ```
 
-This file is far from ideal, but it does work and gives a base to work off.
+</details>
 
-As of writing (Apr 2025), encryption tab is empty and uploading files does not work.
+However, installing it this way will not give you updates, and it is far from ideal. A proper homebrew cask isn't available at this time which will hopefully change at some point.
 
 ## Developer notes
 Guides to run virtualized macOS:
