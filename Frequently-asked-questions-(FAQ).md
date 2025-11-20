@@ -39,14 +39,8 @@ Click on the _+_ button on the top left and select _Start conversation_. The lis
 
 Dino adheres to the font size defined in the global GTK settings, so it could be changed there.
 
-To scale the fonts only for Dino, the `GDK_DPI_SCALE` environment variable can be set before launching. For example, the terminal command for a larger font size is as follows on Ubuntu:
-```shell
-GDK_DPI_SCALE=1.5 dino
-```
-
 Another, more flexible solution in Dino 0.4 or later is to create or edit the file `~/.config/gtk-4.0/gtk.css`, or `~/.var/app/im.dino.Dino/config/gtk-4.0/gtk.css` in the Flatpak version, like that:
 ```css
-@import 'colors.css';
 window.dino-main {
   font-size: 18px;
 }
@@ -58,7 +52,6 @@ window.dino-main .dino-conversation {
 
 Note that this allows to adapt many other aspects of the design. For example, the following adapts the message spacing:
 ```css
-@import 'colors.css';
 window.dino-main .dino-conversation .message-box {
     padding: 3px 15px 3px 15px;
 }
