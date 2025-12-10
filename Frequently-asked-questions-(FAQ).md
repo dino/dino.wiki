@@ -87,6 +87,17 @@ What you can do is to **move** Dino from installation A to installation B. Dino'
 
 No, but it's planned. It will be probably realised by directly implementing the StatusNotifierItem D-Bus interface. Pull requests are welcome!
 
+# How to fix the accents not showing when typed in other languages?
+You need to install and configure ibus, this is a GTK issue introduced by GNOME described [here](https://gitlab.gnome.org/GNOME/gtk/-/issues/7740). In Nixos, for example, you can edit configuration.nix to add...
+
+```nix
+i18n.inputMethod = {
+  enable = true;
+  type = "ibus";
+};
+```
+...then do a "nixos-rebuild switch", and once it's done log out and back in. Then you'll have all the accented characters. 
+
 # How to set a dark theme?
 
 Prefix the command to launch Dino, `dino` in this example, as follows:
