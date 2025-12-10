@@ -88,7 +88,20 @@ What you can do is to **move** Dino from installation A to installation B. Dino'
 No, but it's planned. It will be probably realised by directly implementing the StatusNotifierItem D-Bus interface. Pull requests are welcome!
 
 # How to fix the accents not showing when typed in other languages?
-You need to install and configure ibus, this is a GTK issue introduced by GNOME described [here](https://gitlab.gnome.org/GNOME/gtk/-/issues/7740). In Nixos, for example, you can edit configuration.nix to add...
+You need to install and configure ibus, this is a GTK issue introduced by GNOME described [here](https://gitlab.gnome.org/GNOME/gtk/-/issues/7740). 
+## In most linuxes
+
+[Here](https://github.com/ibus/ibus/wiki/WaylandDesktop) are instructions on how to run ibus on every compositor. 
+```
+# In sway add
+exec_always ibus start --type wayland
+
+# In Hyprland add
+exec-once = ibus start --type wayland
+```
+
+## In Nixos
+You don't need to edit your compositor config, instead just edit `configuration.nix` to add...
 
 ```nix
 i18n.inputMethod = {
