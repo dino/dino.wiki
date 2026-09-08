@@ -76,6 +76,7 @@ class Dino < Formula
   depends_on "ninja" => :build
   depends_on "adwaita-icon-theme"
   depends_on "libadwaita"
+  depends_on "libomemo-c"
   depends_on "glib"
   depends_on "glib-networking"
   depends_on "gpgme"
